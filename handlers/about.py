@@ -33,13 +33,13 @@ async def send_cv(callback: CallbackQuery):
         document = FSInputFile("resources/coach.pdf")
         await callback.message.answer_document(
             document=document,
-            caption="📄 Вот моё резюме. Надеюсь, вам будет интересно!"
+            caption="📄 Вот моя визитка. Надеюсь, вам будет интересно!"
         )
 
     except TelegramBadRequest as e:
         if "file not found" in str(e):
             await callback.message.answer(
-                "⚠️ Резюме временно недоступно. Свяжитесь с тренером напрямую."
+                "⚠️ Временно недоступно. Свяжитесь с тренером напрямую."
             )
         logger.error(f"❌ Ошибка отправки CV: {e}")
     except Exception as e:
